@@ -211,7 +211,7 @@
       card.style.left = Math.max(10, Math.min(left, stageBox.width - card.offsetWidth - 10)) + 'px';
     };
 
-    var active = icons[1];
+    var active = icons[0];
     icons.forEach(function (el) {
       el.setAttribute('aria-label', el.dataset.name + ', ' + el.dataset.target + ' ' + UNIT + '. ' + el.dataset.reset);
       ['mouseenter', 'focus'].forEach(function (event) {
@@ -298,9 +298,9 @@
     // Three polls' worth of a working afternoon. The weekly limit crosses 90 on the last one,
     // which is the state the page spends its colour section explaining.
     var POLLS = [
-      { at: '20:37:42', values: [34, 81, 22, 61, 27] },
-      { at: '20:39:12', values: [37, 84, 22, 64, 29] },
-      { at: '20:42:12', values: [41, 91, 24, 68, 33] }
+      { at: '20:37:42', values: [81, 22, 61, 27] },
+      { at: '20:39:12', values: [84, 22, 64, 29] },
+      { at: '20:42:12', values: [91, 24, 68, 33] }
     ];
     var COUNTDOWN = 3600, FIRST = 1400, STEP = 700;
 

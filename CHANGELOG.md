@@ -7,8 +7,30 @@ uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [0.4.0] - 2026-12-06
+
+A third service, a Claude reading brought back in line with what the usage endpoint now sends,
+and an end to a Windows error popup Codex could cause.
+
+### Added
+
+- **Google Antigravity.** `agy -p /usage --output-format json` is the CLI's own usage command; it
+  is answered without a model turn and lists every quota bucket — the Gemini models' weekly and
+  5-hour limits, and those of the third-party models Antigravity offers. Each becomes a reading
+  like any other, in Google blue with its own mark, and the settings dialog has a colour, an
+  executable path and a timeout for it. The provider only counts as enabled where `agy.exe` is
+  found, so a machine without it gets no permanent error. Should agy ever answer with a model
+  reply instead — the command not recognised — or run into its timeout, the tray stops starting
+  it until it is restarted, because every retry would spend quota again.
+- An allowance nobody has touched — 0 % and no reset time, such as Claude's extra-usage credit or
+  Antigravity's third-party models — is left out of the details window and the tray until
+  something is spent. A real limit at 0 % still has a reset time and stays visible.
+
 ### Fixed
 
+- Claude's extra-usage credit showed 0 % whatever had been spent. The endpoint now reports the
+  figure in a new `spend` object and sends the old `utilization` field as `null`; the tray reads
+  `spend.percent` first and keeps the old field as the fallback.
 - Windows no longer pops up "git-remote-https.exe – 0xc0000142" every few refreshes. Codex
   starts a `git ls-remote` for its plugin marketplace when the app server comes up, and the tray
   killed the whole process tree the moment the limits arrived — often while that git was still
@@ -178,7 +200,8 @@ First release.
 - Autostart via the per-user Run key.
 - `--once`, `--details` and `--settings` diagnostic modes.
 
-[Unreleased]: https://github.com/nowrap/rate-tray/compare/v0.3.2...HEAD
+[Unreleased]: https://github.com/nowrap/rate-tray/compare/v0.4.0...HEAD
+[0.4.0]: https://github.com/nowrap/rate-tray/compare/v0.3.2...v0.4.0
 [0.3.2]: https://github.com/nowrap/rate-tray/compare/v0.3.1...v0.3.2
 [0.3.1]: https://github.com/nowrap/rate-tray/compare/v0.3.0...v0.3.1
 [0.3.0]: https://github.com/nowrap/rate-tray/compare/v0.2.0...v0.3.0
