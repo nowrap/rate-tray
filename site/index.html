@@ -52,7 +52,7 @@
 
 <main>
   <div class="wrap hero">
-    <h1>Live usage limits for Claude&nbsp;Code and Codex, in the Windows tray.</h1>
+    <h1>Live usage limits for Claude&nbsp;Code, Codex and Antigravity, in the Windows tray.</h1>
     <p class="sub">
       <strong style="font-weight: 600;">See a limit coming before it stops you mid-task.</strong>
       One icon per limit, drawn the way Core&nbsp;Temp shows per-core CPU values — read from the
@@ -64,7 +64,7 @@
       <li>377&nbsp;KB, one file</li>
       <li>MIT, open source</li>
       <li>No telemetry, one endpoint by default</li>
-      <li>Claude&nbsp;Code + Codex</li>
+      <li>Claude&nbsp;Code + Codex + Antigravity</li>
     </ul>
 
     <figure class="specimen">
@@ -88,6 +88,8 @@
                 data-name="Week &#183; Fable" data-reset="Reset in 4 d 4 h">0</span>
           <span class="tray-icon" tabindex="0" data-target="61" data-service="codex"  data-shade="0"
                 data-name="Codex &#183; Week" data-reset="Reset in 5 d 7 h">0</span>
+          <span class="tray-icon" tabindex="0" data-target="27" data-service="agy"    data-shade="0"
+                data-name="5 h &#183; Gemini" data-reset="Reset in 3 h 12 min">0</span>
         </span>
         <span class="kbd">DEU</span>
         <span class="glyph">
@@ -150,7 +152,7 @@
             </div>
           </div>
           <span class="label">Below 75%</span>
-          <p>Service colour. Terracotta for Claude, green for Codex — that is what tells the icons apart at a glance.</p>
+          <p>Service colour. Terracotta for Claude, green for Codex, blue for Antigravity — that is what tells the icons apart at a glance.</p>
         </div>
         <div class="rule">
           <div class="meters">
@@ -170,7 +172,7 @@
             </div>
           </div>
           <span class="label">90% and above</span>
-          <p>Crimson. Both thresholds are yours to move, and so are the two service colours.</p>
+          <p>Crimson. Both thresholds are yours to move, and so are the service colours.</p>
         </div>
       </div>
     </div>
@@ -179,7 +181,7 @@
   <section id="how">
     <div class="wrap split">
       <figure class="window">
-        <div class="pane" id="details" role="img" aria-label="The details window: three Claude limits at 34, 81 and 22 per cent and one Codex limit at 61 per cent, each with a bar, its reset time, and how long the sign-in is still valid. It refreshes itself every 90 seconds.">
+        <div class="pane" id="details" role="img" aria-label="The details window: three Claude limits at 34, 81 and 22 per cent one Codex limit at 61 per cent and one Antigravity limit at 27 per cent, each with a bar, its reset time, and how long the sign-in is still valid. It refreshes itself every 90 seconds.">
           <p class="svc">
             <span class="mark" style="background: rgba(217,119,87,0.16)">
               <svg width="11" height="11" viewBox="0 0 10 10" aria-hidden="true"><path d="M5 0 C5.4 3.4 6.6 4.6 10 5 C6.6 5.4 5.4 6.6 5 10 C4.6 6.6 3.4 5.4 0 5 C3.4 4.6 4.6 3.4 5 0Z" fill="#D97757"/></svg>
@@ -222,6 +224,20 @@
             <span class="reset">Reset Tue Aug 11, 03:49 (in 5 d 7 h)</span>
           </div>
 
+          <p class="svc">
+            <span class="mark" style="background: rgba(66,133,244,0.16)">
+              <svg width="11" height="11" viewBox="0 0 10 10" fill="none" stroke="#4285F4" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 4.6 5 1l4 3.6"/><path d="M1 9 5 5.4 9 9"/></svg>
+            </span>
+            Antigravity
+          </p>
+
+          <div class="limit" data-service="agy" data-shade="0">
+            <span class="name">5 h · Gemini</span>
+            <span class="track"><span></span></span>
+            <span class="pct">0 %</span>
+            <span class="reset">Reset Wed Aug 5, 23:50 (in 3 h 12 min)</span>
+          </div>
+
           <p class="foot">Updated <span class="stamp">20:37:42</span> &nbsp;·&nbsp; every 90 s &nbsp;·&nbsp; Esc closes</p>
           <div class="strip"><span></span></div>
         </div>
@@ -238,6 +254,10 @@
           <tr>
             <th>Codex</th>
             <td><code>codex app-server</code> over JSON-RPC, on the machine, no network call of our own.</td>
+          </tr>
+          <tr>
+            <th>Antigravity</th>
+            <td><code>agy -p /usage</code>, the CLI's own usage command — answered without a model turn, no tokens spent.</td>
           </tr>
         </table>
         <p class="note" style="margin-top: 1.5rem;">
@@ -286,7 +306,7 @@
         <dl class="spec" style="margin-top: 1.4rem;">
           <dt>System</dt><dd>Windows 10 or 11</dd>
           <dt>Runtime</dt><dd><a href="https://dotnet.microsoft.com/download/dotnet/9.0">.NET 9 Desktop Runtime</a></dd>
-          <dt>Signed in to</dt><dd>Claude Code, Codex, or both</dd>
+          <dt>Signed in to</dt><dd>Claude Code, Codex, Antigravity — any one is enough</dd>
           <dt>Licence</dt><dd><a href="https://github.com/nowrap/rate-tray/blob/main/LICENSE">MIT</a></dd>
           <dt>Languages</dt><dd>English, German</dd>
         </dl>
@@ -301,7 +321,7 @@
       <p class="muted">
         Credentials are read from the files the official CLIs already maintain, and are never
         copied, logged, or sent anywhere else. As shipped there is one destination — Anthropic's
-        usage endpoint — and Codex data never leaves your machine at all. No telemetry; the only
+        usage endpoint — and Codex and Antigravity data never leave your machine from this app's side; it only starts their CLIs locally. No telemetry; the only
         extra is an optional update check, off by default, that asks GitHub for the version once a
         day if you turn it on.
       </p>
@@ -348,7 +368,7 @@
       the source before you trust it.
     </p>
     <p class="label" style="margin-top: 1.5rem;">
-      MIT · © 2026 nowrap · Not affiliated with Anthropic or OpenAI
+      MIT · © 2026 nowrap · Not affiliated with Anthropic, OpenAI or Google
     </p>
   </div>
 </footer>

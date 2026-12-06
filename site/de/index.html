@@ -50,7 +50,7 @@
 
 <main>
   <div class="wrap hero">
-    <h1>Live-Auslastung von Claude&nbsp;Code und Codex, im Windows-Infobereich.</h1>
+    <h1>Live-Auslastung von Claude&nbsp;Code, Codex und Antigravity, im Windows-Infobereich.</h1>
     <p class="sub">
       <strong style="font-weight: 600;">Sieh ein Limit kommen, bevor es dich mitten in der Arbeit stoppt.</strong>
       Ein Icon pro Limit, gezeichnet wie Core&nbsp;Temp die CPU-Werte pro Kern anzeigt — direkt bei
@@ -61,7 +61,7 @@
       <li>377&nbsp;KB, eine Datei</li>
       <li>MIT, quelloffen</li>
       <li>Keine Telemetrie, standardmäßig eine Gegenstelle</li>
-      <li>Claude&nbsp;Code + Codex</li>
+      <li>Claude&nbsp;Code + Codex + Antigravity</li>
     </ul>
 
     <figure class="specimen">
@@ -85,6 +85,8 @@
                 data-name="Woche &#183; Fable" data-reset="Reset in 4 d 4 h">0</span>
           <span class="tray-icon" tabindex="0" data-target="61" data-service="codex"  data-shade="0"
                 data-name="Codex &#183; Woche" data-reset="Reset in 5 d 7 h">0</span>
+          <span class="tray-icon" tabindex="0" data-target="27" data-service="agy"    data-shade="0"
+                data-name="5 h &#183; Gemini" data-reset="Reset in 3 h 12 min">0</span>
         </span>
         <span class="kbd">DEU</span>
         <span class="glyph">
@@ -145,7 +147,7 @@
             </div>
           </div>
           <span class="label">Unter 75%</span>
-          <p>Dienstfarbe. Terracotta für Claude, Grün für Codex — daran unterscheidet man die Icons auf einen Blick.</p>
+          <p>Dienstfarbe. Terracotta für Claude, Grün für Codex, Blau für Antigravity — daran unterscheidet man die Icons auf einen Blick.</p>
         </div>
         <div class="rule">
           <div class="meters">
@@ -165,7 +167,7 @@
             </div>
           </div>
           <span class="label">Ab 90%</span>
-          <p>Karmesin. Beide Schwellen sind einstellbar, die zwei Dienstfarben ebenso.</p>
+          <p>Karmesin. Beide Schwellen sind einstellbar, die Dienstfarben ebenso.</p>
         </div>
       </div>
     </div>
@@ -174,7 +176,7 @@
   <section id="how">
     <div class="wrap split">
       <figure class="window">
-        <div class="pane" id="details" role="img" aria-label="Das Detail-Fenster: drei Claude-Limits mit 34, 81 und 22 Prozent und ein Codex-Limit mit 61 Prozent, je mit Balken, Reset-Zeit und der verbleibenden Gültigkeit der Anmeldung. Es aktualisiert sich alle 90 Sekunden selbst.">
+        <div class="pane" id="details" role="img" aria-label="Das Detail-Fenster: drei Claude-Limits mit 34, 81 und 22 Prozent ein Codex-Limit mit 61 Prozent und ein Antigravity-Limit mit 27 Prozent, je mit Balken, Reset-Zeit und der verbleibenden Gültigkeit der Anmeldung. Es aktualisiert sich alle 90 Sekunden selbst.">
           <p class="svc">
             <span class="mark" style="background: rgba(217,119,87,0.16)">
               <svg width="11" height="11" viewBox="0 0 10 10" aria-hidden="true"><path d="M5 0 C5.4 3.4 6.6 4.6 10 5 C6.6 5.4 5.4 6.6 5 10 C4.6 6.6 3.4 5.4 0 5 C3.4 4.6 4.6 3.4 5 0Z" fill="#D97757"/></svg>
@@ -217,6 +219,20 @@
             <span class="reset">Reset Di 11.08. 03:49 (in 5 d 7 h)</span>
           </div>
 
+          <p class="svc">
+            <span class="mark" style="background: rgba(66,133,244,0.16)">
+              <svg width="11" height="11" viewBox="0 0 10 10" fill="none" stroke="#4285F4" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 4.6 5 1l4 3.6"/><path d="M1 9 5 5.4 9 9"/></svg>
+            </span>
+            Antigravity
+          </p>
+
+          <div class="limit" data-service="agy" data-shade="0">
+            <span class="name">5 h · Gemini</span>
+            <span class="track"><span></span></span>
+            <span class="pct">0 %</span>
+            <span class="reset">Reset Mi 05.08. 23:50 (in 3 h 12 min)</span>
+          </div>
+
           <p class="foot">Aktualisiert <span class="stamp">20:37:42</span> &nbsp;·&nbsp; alle 90 s &nbsp;·&nbsp; Esc schließt</p>
           <div class="strip"><span></span></div>
         </div>
@@ -233,6 +249,10 @@
           <tr>
             <th>Codex</th>
             <td><code>codex app-server</code> über JSON-RPC, auf dem Rechner, ohne eigenen Netzaufruf.</td>
+          </tr>
+          <tr>
+            <th>Antigravity</th>
+            <td><code>agy -p /usage</code>, der eigene Usage-Befehl der CLI — ohne Modell-Turn beantwortet, keine Tokens.</td>
           </tr>
         </table>
         <p class="note" style="margin-top: 1.5rem;">
@@ -282,7 +302,7 @@
         <dl class="spec" style="margin-top: 1.4rem;">
           <dt>System</dt><dd>Windows 10 oder 11</dd>
           <dt>Laufzeitumgebung</dt><dd><a href="https://dotnet.microsoft.com/download/dotnet/9.0">.NET 9 Desktop Runtime</a></dd>
-          <dt>Angemeldet bei</dt><dd>Claude Code, Codex oder beidem</dd>
+          <dt>Angemeldet bei</dt><dd>Claude Code, Codex, Antigravity — eines davon genügt</dd>
           <dt>Lizenz</dt><dd><a href="https://github.com/nowrap/rate-tray/blob/main/LICENSE">MIT</a></dd>
           <dt>Sprachen</dt><dd>Deutsch, Englisch</dd>
         </dl>
@@ -297,8 +317,8 @@
       <p class="muted">
         Anmeldedaten werden aus den Dateien gelesen, die die offiziellen CLIs ohnehin pflegen, und
         niemals kopiert, protokolliert oder anderswohin gesendet. Wie ausgeliefert gibt es genau
-        ein Ziel — den Usage-Endpunkt von Anthropic — und Codex-Daten verlassen deinen Rechner
-        überhaupt nie. Keine Telemetrie; als Einziges kommt ein optionaler Update-Check hinzu,
+        ein Ziel — den Usage-Endpunkt von Anthropic — und Codex- und Antigravity-Daten verlassen deinen
+        Rechner von dieser App aus nie; sie startet nur deren CLIs lokal. Keine Telemetrie; als Einziges kommt ein optionaler Update-Check hinzu,
         standardmäßig aus, der GitHub einmal täglich nach der Version fragt, wenn du ihn einschaltest.
       </p>
       <p class="muted">
@@ -344,7 +364,7 @@
       überflieg den Quellcode, bevor du ihm vertraust.
     </p>
     <p class="label" style="margin-top: 1.5rem;">
-      MIT · © 2026 nowrap · Keine Verbindung zu Anthropic oder OpenAI
+      MIT · © 2026 nowrap · Keine Verbindung zu Anthropic, OpenAI oder Google
     </p>
   </div>
 </footer>
