@@ -124,8 +124,8 @@ Everything is also editable directly in `%APPDATA%\RateTray\settings.json`:
 
 ### Colours
 
-Only the two service colours are picked directly. Warning, critical and neutral are **derived**
-from them: the hue is set (amber, crimson, near-grey) while saturation and lightness come from
+Only the service colours are picked directly. Warning, critical and neutral are **derived**
+from the Claude and Codex colours (Antigravity's stays out, so it does not move them): the hue is set (amber, crimson, near-grey) while saturation and lightness come from
 the shared tone of the service colours. Swap in your own brand colours and the rest of the
 palette follows instead of leaving a fixed red clashing with everything.
 

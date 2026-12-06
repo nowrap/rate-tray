@@ -127,8 +127,8 @@ Alles lässt sich auch direkt in `%APPDATA%\RateTray\settings.json` bearbeiten:
 
 ### Farben
 
-Direkt gewählt werden nur die beiden Dienstfarben. Warn-, Kritisch- und Neutralfarbe werden
-daraus **abgeleitet**: Der Farbton ist gesetzt (Amber, Karmesin, Fast-Grau), Sättigung und
+Direkt gewählt werden nur die Dienstfarben. Warn-, Kritisch- und Neutralfarbe werden aus der
+Claude- und der Codex-Farbe **abgeleitet** (die Antigravity-Farbe bleibt außen vor): Der Farbton ist gesetzt (Amber, Karmesin, Fast-Grau), Sättigung und
 Helligkeit stammen aus dem gemeinsamen Ton der Dienstfarben. Wer eigene Markenfarben einsetzt,
 bekommt eine mitziehende Palette statt eines festen Rots, das dann überall beißt.
 
