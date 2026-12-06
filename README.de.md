@@ -1,6 +1,6 @@
 # RateTray
 
-**Live-Auslastung der Limits von Claude Code und Codex — im Windows-Infobereich.**
+**Live-Auslastung der Limits von Claude Code, Codex und Google Antigravity — im Windows-Infobereich.**
 
 Ein Icon pro Limit, gezeichnet wie Core Temp die CPU-Werte pro Kern anzeigt.
 
@@ -41,6 +41,7 @@ hat also die Entscheidung beeinflusst, es zu bauen.
 |---|---|
 | Claude | `GET api.anthropic.com/api/oauth/usage`, mit dem Token, den Claude Code ohnehin speichert |
 | Codex | `codex app-server` → JSON-RPC `account/rateLimits/read` |
+| Antigravity | `agy -p /usage --output-format json` — der eigene Usage-Befehl der CLI, ohne Modell-Turn beantwortet |
 
 ## Voraussetzungen
 

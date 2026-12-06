@@ -25,7 +25,7 @@
   "settings.color.warnHue": "Farbton Warnung (0-359)",
   "settings.color.criticalHue": "Farbton Kritisch (0-359)",
   "settings.color.shadeSpread": "Abstufung zwischen Limits eines Dienstes (%)",
-  "settings.color.derived": "Warn-, Kritisch- und Neutralfarbe werden aus diesen beiden abgeleitet, damit die Palette harmonisch bleibt.",
+  "settings.color.derived": "Warn-, Kritisch- und Neutralfarbe werden aus der Claude- und der Codex-Farbe abgeleitet, damit die Palette harmonisch bleibt.",
   "settings.color.reset": "Auf Standard zurücksetzen",
   "settings.preview": "Vorschau",
   "settings.icons.hint": "Limits ankreuzen, die ein eigenes Tray-Icon bekommen. Die Liste stammt aus deinem Konto.",
@@ -57,7 +57,7 @@
   "menu.notReported": "{0}  (derzeit nicht gemeldet)",
 
   "about.title": "Über RateTray",
-  "about.tagline": "Live-Ratenlimits für Claude Code und Codex, im Windows-Tray.",
+  "about.tagline": "Live-Ratenlimits für Claude Code, Codex und Antigravity, im Windows-Tray.",
   "about.version": "Version {0}",
   "about.github": "Projekt auf GitHub ansehen",
   "about.star": "★  Stern auf GitHub",
@@ -130,5 +130,16 @@
   "error.codex.startFailed": "app-server ließ sich nicht starten",
   "error.codex.rpcUnknown": "unbekannter RPC-Fehler",
   "error.codex.noResult": "Antwort ohne result",
-  "error.codex.noAnswer": "app-server beendete sich ohne Antwort"
+  "error.codex.noAnswer": "app-server beendete sich ohne Antwort",
+  "settings.color.agy": "Antigravity",
+  "settings.agy.enabled": "Antigravity-Limits lesen",
+  "settings.agy.path": "agy.exe (leer = Standardort, dann PATH)",
+  "settings.agy.timeout": "agy-Timeout (Sekunden)",
+  "label.agy.window": "{0} · {1}",
+  "error.agy.notFound": "agy nicht gefunden (in PATH aufnehmen oder agy.executablePath setzen)",
+  "error.agy.noLimits": "Keine Limits gemeldet",
+  "error.agy.timeout": "agy antwortet nicht ({0} s)",
+  "error.agy.startFailed": "agy konnte nicht gestartet werden",
+  "error.agy.noAnswer": "agy beendete sich ohne Antwort",
+  "error.agy.notUsage": "agy hat /usage nicht ausgeführt — Anmeldung mit `agy` prüfen"
 }

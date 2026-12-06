@@ -82,6 +82,7 @@ public sealed class TrayApp : ApplicationContext
         [
             new ClaudeUsageProvider(_config.Claude),
             new CodexUsageProvider(_config.Codex),
+            new AgyUsageProvider(_config.Agy),
         ];
 
         _lastGood = UsageCache.Load();
@@ -289,7 +290,8 @@ public sealed class TrayApp : ApplicationContext
 
             // A configured id that simply doesn't exist for this account (and whose provider
             // answered fine) is dropped rather than shown as a permanent "?".
-            if (reading is null && error is null)
+            // An untouched optional allowance shows no "0" either; it appears once something is spent.
+            if ((reading is null && error is null) || reading is { IsIdle: true })
             {
                 RemoveIcon(id);
                 continue;
@@ -374,7 +376,9 @@ public sealed class TrayApp : ApplicationContext
     }
 
     internal static string GroupOf(string id) =>
-        id.StartsWith("codex.", StringComparison.OrdinalIgnoreCase) ? "Codex" : "Claude";
+        id.StartsWith("codex.", StringComparison.OrdinalIgnoreCase) ? "Codex"
+        : id.StartsWith("agy.", StringComparison.OrdinalIgnoreCase) ? "Antigravity"
+        : "Claude";
 
     // --------------------------------------------------------------- tooltips
 

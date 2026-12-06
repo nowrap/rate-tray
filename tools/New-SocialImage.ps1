@@ -62,7 +62,7 @@ $g.DrawString('R A T E T R A Y', $mono, $dim, [single]$left, [single]72, $fmt)
 # Headline, wrapped by hand so the line breaks land where they read best.
 $titleFont = New-Object System.Drawing.Font($family, 62, [System.Drawing.FontStyle]::Bold, [System.Drawing.GraphicsUnit]::Pixel)
 $text = New-Object System.Drawing.SolidBrush([System.Drawing.Color]::FromArgb(255, 236, 238, 242))
-$lines = @('Live usage limits for', 'Claude Code and Codex,', 'in the Windows tray.')
+$lines = @('Live usage limits for Claude Code,', 'Codex and Antigravity,', 'in the Windows tray.')
 $y = 140
 foreach ($line in $lines) {
     $g.DrawString($line, $titleFont, $text, [single]$left, [single]$y, $fmt)
@@ -75,7 +75,8 @@ $samples = @(
     @{ Value = 34; Group = 'Claude'; Variant = 0; Count = 3 },
     @{ Value = 81; Group = 'Claude'; Variant = 1; Count = 3 },
     @{ Value = 22; Group = 'Claude'; Variant = 2; Count = 3 },
-    @{ Value = 61; Group = 'Codex';  Variant = 0; Count = 1 }
+    @{ Value = 61; Group = 'Codex';  Variant = 0; Count = 1 },
+    @{ Value = 27; Group = 'Antigravity'; Variant = 0; Count = 1 }
 )
 
 $stripTop = 430

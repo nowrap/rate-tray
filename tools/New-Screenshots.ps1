@@ -1,6 +1,6 @@
 <#
 .SYNOPSIS
-    Regenerates docs/details.png and docs/details.de.png.
+    Regenerates docs/details*.png, docs/settings*.png and docs/tray-icons.png.
 
 .DESCRIPTION
     The details window is rendered from invented readings rather than captured from a running
@@ -156,7 +156,8 @@ function New-SampleResults($language) {
     $L = [RateTray.Localization.Loc]
     $now = [DateTimeOffset]::Now
 
-    # Invented, but shaped like a real account: three Claude windows and one Codex window.
+    # Invented, but shaped like a real account: three Claude windows, one Codex window and one
+    # Antigravity window.
     $claude = @(
         (New-Reading 'claude.session' $L::T('label.claude.session') 'Claude' 34 $now.AddHours(2.4) ([TimeSpan]::FromHours(5)) $false 0 3),
         (New-Reading 'claude.weekly_all' $L::T('label.claude.weeklyAll') 'Claude' 78 $now.AddDays(4.2) ([TimeSpan]::FromDays(7)) $true 1 3),
@@ -166,9 +167,15 @@ function New-SampleResults($language) {
         (New-Reading 'codex.primary' $L::T('label.codex.window', @($L::T('window.week'))) 'Codex' 61 $now.AddDays(5.3) ([TimeSpan]::FromDays(7)) $true 0 1)
     )
 
+    $agy = @(
+        (New-Reading 'agy.gemini_5h' $L::T('label.agy.window', @([RateTray.Model.LimitReading]::FormatWindow([TimeSpan]::FromHours(5)), 'Gemini')) 'Antigravity' 27 $now.AddHours(3.2) ([TimeSpan]::FromHours(5)) $false 0 1)
+    )
+
     $results = New-Object "System.Collections.Generic.List[RateTray.Model.ProviderResult]"
     $results.Add((New-Result 'Claude' $claude (New-Auth 'Claude' $now.AddHours(3.6) 'OAuth')))
     $results.Add((New-Result 'Codex' $codex (New-Auth 'Codex' $now.AddDays(9.1) 'chatgpt')))
+    # agy reports no sign-in state, so the real window shows no sign-in line for it either.
+    $results.Add((New-Result 'Antigravity' $agy $null))
 
     # Leading comma: without it PowerShell unrolls the list into an Object[] on return, and the
     # typed IReadOnlyList parameter no longer binds.
@@ -216,6 +223,47 @@ function Save-Settings($language, $fileName, $tabIndex) {
     Save-Window $form $fileName
     $form.Dispose()
 }
+
+function Save-TrayStrip($fileName) {
+    # The tray icons exactly as TrayIconRenderer draws them, enlarged pixel for pixel: shaded
+    # Claude limits, Codex, Antigravity, then the shared amber and crimson.
+    $config = New-Object RateTray.Configuration.AppConfig
+    $palette = New-Object RateTray.Ui.Palette($config)
+    $samples = @(
+        @('Claude', 14, 0, 3), @('Claude', 18, 1, 3), @('Claude', 15, 2, 3),
+        @('Codex', 6, 0, 1), @('Antigravity', 27, 0, 1),
+        @('Claude', 78, 0, 3), @('Codex', 93, 0, 1)
+    )
+
+    $size = [RateTray.Ui.TrayIconRenderer]::IconSize
+    $scale = 4; $gap = 16 * $scale; $pad = 16 * $scale
+    $width = $pad * 2 + $samples.Count * $size * $scale + ($samples.Count - 1) * $gap
+    $height = $size * $scale + $pad * 2
+
+    $bitmap = New-Object System.Drawing.Bitmap -ArgumentList $width, $height
+    $g = [System.Drawing.Graphics]::FromImage($bitmap)
+    $g.Clear([System.Drawing.Color]::FromArgb(255, 32, 32, 32))
+    $g.InterpolationMode = [System.Drawing.Drawing2D.InterpolationMode]::NearestNeighbor
+    $g.PixelOffsetMode = [System.Drawing.Drawing2D.PixelOffsetMode]::Half
+
+    $x = $pad
+    foreach ($s in $samples) {
+        $colour = $palette.ForReading($s[0], [double]$s[1], [int]$s[2], [int]$s[3], $true)
+        $icon = [RateTray.Ui.TrayIconRenderer]::Render([string]$s[1], $colour, $config.FontFamily)
+        $small = $icon.ToBitmap()
+        $g.DrawImage($small, $x, $pad, $size * $scale, $size * $scale)
+        $small.Dispose(); $icon.Dispose()
+        $x += $size * $scale + $gap
+    }
+    $g.Dispose()
+
+    $path = Join-Path $docs $fileName
+    $bitmap.Save($path, [System.Drawing.Imaging.ImageFormat]::Png)
+    $bitmap.Dispose()
+    Write-Host "Wrote $path (${width}x${height})"
+}
+
+Save-TrayStrip 'tray-icons.png'
 
 Save-Details 'en' 'details.png'
 Save-Details 'de' 'details.de.png'

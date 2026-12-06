@@ -49,6 +49,13 @@ public sealed record LimitReading
     /// to be right disagreed with every other place the same reading is shown.
     /// Values outside 0..100 are clamped: a provider reporting 103 % is still just "full".
     /// </summary>
+    /// <summary>
+    /// Nothing spent and no window running — an optional allowance never touched, such as
+    /// Claude's extra-usage credit or Antigravity's third-party models. A real limit at 0 %
+    /// still has a reset time, so it is never idle. The details window leaves idle rows out.
+    /// </summary>
+    public bool IsIdle => Percent <= 0 && ResetsAt is null;
+
     public string IconText => Math.Round(Math.Clamp(Percent, 0, 100)).ToString("0");
 
     public string ResetText()

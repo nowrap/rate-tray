@@ -77,6 +77,7 @@ internal static class Program
         [
             new ClaudeUsageProvider(config.Claude),
             new CodexUsageProvider(config.Codex),
+            new AgyUsageProvider(config.Agy),
         ];
 
         return await Task.WhenAll(providers
@@ -98,6 +99,7 @@ internal static class Program
         [
             new ClaudeUsageProvider(config.Claude),
             new CodexUsageProvider(config.Codex),
+            new AgyUsageProvider(config.Agy),
         ];
 
         var failed = false;

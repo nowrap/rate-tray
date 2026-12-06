@@ -16,6 +16,7 @@
     return {
       claude: css.getPropertyValue('--claude').trim(),
       codex: css.getPropertyValue('--codex').trim(),
+      agy: css.getPropertyValue('--agy').trim(),
       warn: css.getPropertyValue('--warn').trim(),
       crit: css.getPropertyValue('--crit').trim()
     };
@@ -184,7 +185,10 @@
               '<path d="M5 0 C5.4 3.4 6.6 4.6 10 5 C6.6 5.4 5.4 6.6 5 10 C4.6 6.6 3.4 5.4 0 5 C3.4 4.6 4.6 3.4 5 0Z" fill="CURRENT"/></svg>',
       codex:  '<svg width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="CURRENT" stroke-width="1.4" ' +
               'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
-              '<path d="M1 1.4 4 5 1 8.6"/><path d="M6 9h3"/></svg>'
+              '<path d="M1 1.4 4 5 1 8.6"/><path d="M6 9h3"/></svg>',
+      agy:    '<svg width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="CURRENT" stroke-width="1.4" ' +
+              'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+              '<path d="M1 4.6 5 1l4 3.6"/><path d="M1 9 5 5.4 9 9"/></svg>'
     };
 
     var showCard = function (el) {
@@ -294,9 +298,9 @@
     // Three polls' worth of a working afternoon. The weekly limit crosses 90 on the last one,
     // which is the state the page spends its colour section explaining.
     var POLLS = [
-      { at: '20:37:42', values: [34, 81, 22, 61] },
-      { at: '20:39:12', values: [37, 84, 22, 64] },
-      { at: '20:42:12', values: [41, 91, 24, 68] }
+      { at: '20:37:42', values: [34, 81, 22, 61, 27] },
+      { at: '20:39:12', values: [37, 84, 22, 64, 29] },
+      { at: '20:42:12', values: [41, 91, 24, 68, 33] }
     ];
     var COUNTDOWN = 3600, FIRST = 1400, STEP = 700;
 

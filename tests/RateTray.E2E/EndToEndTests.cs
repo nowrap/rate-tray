@@ -15,7 +15,7 @@ public sealed class DiagnosticsRun
     {
         if (!AppHarness.HasClaudeCredentials || !AppHarness.HasCodex) return;
 
-        (ExitCode, Output) = AppHarness.Run("--once", TimeSpan.FromMinutes(1));
+        (ExitCode, Output) = AppHarness.Run("--once", TimeSpan.FromMinutes(2));
     }
 
     public int ExitCode { get; }
@@ -38,12 +38,12 @@ public class DiagnosticsTests(DiagnosticsRun run) : IClassFixture<DiagnosticsRun
     [SignedInFact]
     public void Once_prints_limit_ids_that_settings_json_can_reference()
     {
-        var ids = Regex.Matches(run.Output, @"^\s{3}((?:claude|codex)\.[a-z0-9_.]+)", RegexOptions.Multiline)
+        var ids = Regex.Matches(run.Output, @"^\s{3}((?:claude|codex|agy)\.[a-z0-9_.]+)", RegexOptions.Multiline)
             .Select(m => m.Groups[1].Value)
             .ToList();
 
         Assert.NotEmpty(ids);
-        Assert.All(ids, id => Assert.Matches(@"^(claude|codex)\.", id));
+        Assert.All(ids, id => Assert.Matches(@"^(claude|codex|agy)\.", id));
     }
 
     [SignedInFact]

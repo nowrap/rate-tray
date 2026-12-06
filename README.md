@@ -1,6 +1,6 @@
 # RateTray
 
-**Live usage limits for Claude Code and Codex, in the Windows tray.**
+**Live usage limits for Claude Code, Codex and Google Antigravity, in the Windows tray.**
 
 One icon per limit, drawn the way Core Temp shows per-core CPU values.
 
@@ -40,6 +40,7 @@ by which time this already existed, so none of them informed the decision to bui
 |---|---|
 | Claude | `GET api.anthropic.com/api/oauth/usage`, using the token Claude Code already stores |
 | Codex | `codex app-server` → JSON-RPC `account/rateLimits/read` |
+| Antigravity | `agy -p /usage --output-format json` — the CLI's own usage command, answered without a model turn |
 
 ## Requirements
 

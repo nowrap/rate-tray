@@ -65,6 +65,7 @@ public sealed class AppConfig
     public NotificationOptions Notifications { get; set; } = new();
     public ClaudeOptions Claude { get; set; } = new();
     public CodexOptions Codex { get; set; } = new();
+    public AgyOptions Agy { get; set; } = new();
 
     /// <summary>
     /// Makes a hand-edited settings.json safe to use. Syntactically valid JSON still
@@ -95,6 +96,7 @@ public sealed class AppConfig
         Notifications = (Notifications ?? new()).Normalize();
         Claude = (Claude ?? new()).Normalize();
         Codex = (Codex ?? new()).Normalize();
+        Agy = (Agy ?? new()).Normalize();
 
         return this;
     }
@@ -130,6 +132,7 @@ public sealed class ColorOptions
 {
     internal const string ClaudeDefault = "#D97757";
     internal const string CodexDefault = "#10A37F";
+    internal const string AgyDefault = "#4285F4";
     internal const double ShadeSpreadDefault = 0.15;
 
     /// <summary>Claude's terracotta accent.</summary>
@@ -137,6 +140,9 @@ public sealed class ColorOptions
 
     /// <summary>OpenAI's green accent.</summary>
     public string Codex { get; set; } = CodexDefault;
+
+    /// <summary>Google's blue, for Antigravity.</summary>
+    public string Agy { get; set; } = AgyDefault;
 
     /// <summary>
     /// Hue of the warning colour in degrees (48 = amber). The colour itself is built from this
@@ -171,6 +177,7 @@ public sealed class ColorOptions
     {
         Claude = Sane.Text(Claude, ClaudeDefault);
         Codex = Sane.Text(Codex, CodexDefault);
+        Agy = Sane.Text(Agy, AgyDefault);
         WarnHue = Math.Clamp(WarnHue, 0, 359);
         CriticalHue = Math.Clamp(CriticalHue, 0, 359);
 
@@ -256,6 +263,23 @@ public sealed class CodexOptions
     public int TimeoutSeconds { get; set; } = 30;
 
     internal CodexOptions Normalize()
+    {
+        ExecutablePath = Sane.Optional(ExecutablePath);
+        TimeoutSeconds = Math.Clamp(TimeoutSeconds, 5, 300);
+        return this;
+    }
+}
+
+public sealed class AgyOptions
+{
+    public bool Enabled { get; set; } = true;
+
+    /// <summary>Defaults to %LOCALAPPDATA%\agy\bin\agy.exe, then "agy" on PATH.</summary>
+    public string? ExecutablePath { get; set; }
+
+    public int TimeoutSeconds { get; set; } = 30;
+
+    internal AgyOptions Normalize()
     {
         ExecutablePath = Sane.Optional(ExecutablePath);
         TimeoutSeconds = Math.Clamp(TimeoutSeconds, 5, 300);

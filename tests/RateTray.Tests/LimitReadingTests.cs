@@ -16,6 +16,14 @@ public class LimitReadingTests
         ResetsAt = reset,
     };
 
+    [Fact]
+    public void Only_an_untouched_allowance_without_a_window_is_idle()
+    {
+        Assert.True(Reading(0).IsIdle);
+        Assert.False(Reading(0, DateTimeOffset.UtcNow.AddDays(3)).IsIdle);   // real limit, fresh window
+        Assert.False(Reading(0.4).IsIdle);                                    // spent, even if it rounds to 0
+    }
+
     [Theory]
     [InlineData(0, "0")]
     [InlineData(6.4, "6")]

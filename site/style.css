@@ -15,6 +15,7 @@
 
   --claude: #D97757;
   --codex:  #10A37F;
+  --agy:    #4285F4;
   --warn:   #E8B23C;
   --crit:   #E05A56;
 
@@ -37,6 +38,7 @@
 
     --claude: #B3542F;
     --codex:  #0A7C60;
+    --agy:    #1A5FD0;
     --warn:   #9A6B00;
     --crit:   #B3352F;
   }
@@ -234,6 +236,7 @@ a:hover { text-decoration-color: currentColor; }
 .specimen, .window {
   --claude: #D97757;
   --codex:  #10A37F;
+  --agy:    #4285F4;
   --warn:   #E8B23C;
   --crit:   #E05A56;
 }
