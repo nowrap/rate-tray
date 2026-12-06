@@ -19,6 +19,8 @@ public class PaletteTests
         var palette = Build();
 
         Assert.NotEqual(palette.Service("Claude"), palette.Service("Codex"));
+        Assert.NotEqual(palette.Service("Claude"), palette.Service("Antigravity"));
+        Assert.NotEqual(palette.Service("Codex"), palette.Service("Antigravity"));
     }
 
     [Fact]

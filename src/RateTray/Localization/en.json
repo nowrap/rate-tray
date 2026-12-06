@@ -25,7 +25,7 @@
   "settings.color.warnHue": "Warning hue (0-359)",
   "settings.color.criticalHue": "Critical hue (0-359)",
   "settings.color.shadeSpread": "Shading between limits of one service (%)",
-  "settings.color.derived": "Warning, critical and neutral colours are derived from these two, so the palette stays harmonious.",
+  "settings.color.derived": "Warning, critical and neutral colours are derived from the Claude and Codex colours, so the palette stays harmonious.",
   "settings.color.reset": "Reset to defaults",
   "settings.preview": "Preview",
   "settings.icons.hint": "Tick the limits that get their own tray icon. The list comes from your account.",
@@ -57,7 +57,7 @@
   "menu.notReported": "{0}  (not currently reported)",
 
   "about.title": "About RateTray",
-  "about.tagline": "Live rate limits for Claude Code and Codex, in the Windows tray.",
+  "about.tagline": "Live rate limits for Claude Code, Codex and Antigravity, in the Windows tray.",
   "about.version": "Version {0}",
   "about.github": "View the project on GitHub",
   "about.star": "★  Star on GitHub",
@@ -130,5 +130,16 @@
   "error.codex.startFailed": "app-server could not be started",
   "error.codex.rpcUnknown": "unknown RPC error",
   "error.codex.noResult": "response without result",
-  "error.codex.noAnswer": "app-server exited without answering"
+  "error.codex.noAnswer": "app-server exited without answering",
+  "settings.color.agy": "Antigravity",
+  "settings.agy.enabled": "Read Antigravity limits",
+  "settings.agy.path": "agy.exe (empty = default location, then PATH)",
+  "settings.agy.timeout": "agy timeout (seconds)",
+  "label.agy.window": "{0} · {1}",
+  "error.agy.notFound": "agy not found (add it to PATH or set agy.executablePath)",
+  "error.agy.noLimits": "No limits reported",
+  "error.agy.timeout": "agy not responding ({0} s)",
+  "error.agy.startFailed": "agy could not be started",
+  "error.agy.noAnswer": "agy exited without answering",
+  "error.agy.notUsage": "agy did not run /usage — check the sign-in with `agy`"
 }

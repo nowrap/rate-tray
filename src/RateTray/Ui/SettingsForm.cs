@@ -33,6 +33,7 @@ public sealed class SettingsForm : Form
 
     private readonly Button _claudeColor = new();
     private readonly Button _codexColor = new();
+    private readonly Button _agyColor = new();
     private readonly NumericUpDown _warnHue = new() { Minimum = 0, Maximum = 359 };
     private readonly NumericUpDown _criticalHue = new() { Minimum = 0, Maximum = 359 };
     private readonly NumericUpDown _shadeSpread = new() { Minimum = 0, Maximum = 50 };
@@ -46,12 +47,16 @@ public sealed class SettingsForm : Form
     private readonly TextBox _claudeCredentials = new();
     private readonly CheckBox _codexEnabled = new();
     private readonly TextBox _codexPath = new();
+    private readonly CheckBox _agyEnabled = new();
+    private readonly TextBox _agyPath = new();
+    private readonly NumericUpDown _agyTimeout = new() { Minimum = 5, Maximum = 300 };
     private readonly NumericUpDown _claudeTimeout = new() { Minimum = 5, Maximum = 300 };
     private readonly NumericUpDown _claudeMinInterval = new() { Minimum = 0, Maximum = 3600, Increment = 30 };
     private readonly NumericUpDown _codexTimeout = new() { Minimum = 5, Maximum = 300 };
 
     private Color _claudeValue;
     private Color _codexValue;
+    private Color _agyValue;
 
     public SettingsForm(AppConfig config, IReadOnlyList<LimitReading> known)
     {
@@ -111,13 +116,17 @@ public sealed class SettingsForm : Form
 
         _claudeColor.Height = 26;
         _codexColor.Height = 26;
+        _agyColor.Height = 26;
         _claudeColor.FlatStyle = FlatStyle.Flat;
         _codexColor.FlatStyle = FlatStyle.Flat;
+        _agyColor.FlatStyle = FlatStyle.Flat;
         _claudeColor.Click += (_, _) => PickColor(ref _claudeValue, _claudeColor);
         _codexColor.Click += (_, _) => PickColor(ref _codexValue, _codexColor);
+        _agyColor.Click += (_, _) => PickColor(ref _agyValue, _agyColor);
 
         AddRow(grid, Loc.T("settings.color.claude"), _claudeColor);
         AddRow(grid, Loc.T("settings.color.codex"), _codexColor);
+        AddRow(grid, Loc.T("settings.color.agy"), _agyColor);
         AddRow(grid, Loc.T("settings.color.warnHue"), _warnHue);
         AddRow(grid, Loc.T("settings.color.criticalHue"), _criticalHue);
         AddRow(grid, Loc.T("settings.color.shadeSpread"), _shadeSpread);
@@ -168,6 +177,10 @@ public sealed class SettingsForm : Form
         AddFullRow(grid, Check(_codexEnabled, Loc.T("settings.codex.enabled")));
         AddRow(grid, Loc.T("settings.codex.path"), WithBrowse(_codexPath));
         AddRow(grid, Loc.T("settings.codex.timeout"), _codexTimeout);
+        AddFullRow(grid, new Label { Height = 8, Dock = DockStyle.Fill });
+        AddFullRow(grid, Check(_agyEnabled, Loc.T("settings.agy.enabled")));
+        AddRow(grid, Loc.T("settings.agy.path"), WithBrowse(_agyPath));
+        AddRow(grid, Loc.T("settings.agy.timeout"), _agyTimeout);
         AddSpacer(grid);
 
         return Page(Loc.T("settings.tab.services"), grid);
@@ -335,6 +348,7 @@ public sealed class SettingsForm : Form
         var palette = new Palette(_config);
         SetColor(ref _claudeValue, _claudeColor, palette.Service("Claude"));
         SetColor(ref _codexValue, _codexColor, palette.Service("Codex"));
+        SetColor(ref _agyValue, _agyColor, palette.Service("Antigravity"));
         _warnHue.Value = Math.Clamp(_config.Colors.WarnHue, 0, 359);
         _criticalHue.Value = Math.Clamp(_config.Colors.CriticalHue, 0, 359);
         _shadeSpread.Value = (decimal)Math.Clamp(Math.Round(_config.Colors.ShadeSpread * 100), 0, 50);
@@ -356,6 +370,9 @@ public sealed class SettingsForm : Form
         _codexEnabled.Checked = _config.Codex.Enabled;
         _codexPath.Text = _config.Codex.ExecutablePath ?? "";
         _codexTimeout.Value = Math.Clamp(_config.Codex.TimeoutSeconds, 5, 300);
+        _agyEnabled.Checked = _config.Agy.Enabled;
+        _agyPath.Text = _config.Agy.ExecutablePath ?? "";
+        _agyTimeout.Value = Math.Clamp(_config.Agy.TimeoutSeconds, 5, 300);
     }
 
     private void WriteConfig()
@@ -375,6 +392,7 @@ public sealed class SettingsForm : Form
 
         _config.Colors.Claude = Hex(_claudeValue);
         _config.Colors.Codex = Hex(_codexValue);
+        _config.Colors.Agy = Hex(_agyValue);
         _config.Colors.WarnHue = (int)_warnHue.Value;
         _config.Colors.CriticalHue = (int)_criticalHue.Value;
         _config.Colors.ShadeSpread = (double)_shadeSpread.Value / 100.0;
@@ -391,6 +409,9 @@ public sealed class SettingsForm : Form
         _config.Codex.Enabled = _codexEnabled.Checked;
         _config.Codex.ExecutablePath = Empty(_codexPath.Text);
         _config.Codex.TimeoutSeconds = (int)_codexTimeout.Value;
+        _config.Agy.Enabled = _agyEnabled.Checked;
+        _config.Agy.ExecutablePath = Empty(_agyPath.Text);
+        _config.Agy.TimeoutSeconds = (int)_agyTimeout.Value;
 
         ConfigStore.Save(_config);
     }
@@ -425,6 +446,7 @@ public sealed class SettingsForm : Form
 
         SetColor(ref _claudeValue, _claudeColor, palette.Service("Claude"));
         SetColor(ref _codexValue, _codexColor, palette.Service("Codex"));
+        SetColor(ref _agyValue, _agyColor, palette.Service("Antigravity"));
         _warnHue.Value = defaults.WarnHue;
         _criticalHue.Value = defaults.CriticalHue;
         _shadeSpread.Value = (decimal)Math.Round(defaults.ShadeSpread * 100);
@@ -445,6 +467,7 @@ public sealed class SettingsForm : Form
             {
                 Claude = Hex(_claudeValue),
                 Codex = Hex(_codexValue),
+                Agy = Hex(_agyValue),
                 WarnHue = (int)_warnHue.Value,
                 CriticalHue = (int)_criticalHue.Value,
                 ShadeSpread = (double)_shadeSpread.Value / 100.0,
@@ -457,7 +480,7 @@ public sealed class SettingsForm : Form
         using (var back = new SolidBrush(dark ? Color.FromArgb(32, 32, 32) : Color.FromArgb(238, 238, 238)))
             g.FillRectangle(back, _preview.ClientRectangle);
 
-        // Three Claude limits so the shading between them is visible, then Codex, then the two
+        // Three Claude limits so the shading between them is visible, then Codex and Antigravity, then the two
         // severity states — the same set the tray would show for a typical account.
         (string Group, double Percent, int Variant, int Count)[] samples =
         [
@@ -465,6 +488,7 @@ public sealed class SettingsForm : Form
             ("Claude", 24, 1, 3),
             ("Claude", 18, 2, 3),
             ("Codex", 8, 0, 1),
+            ("Antigravity", 14, 0, 1),
             ("Claude", pending.Thresholds.Warn, 0, 3),
             ("Codex", pending.Thresholds.Critical, 0, 1),
         ];

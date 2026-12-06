@@ -75,6 +75,7 @@ public class TooltipTests
     [InlineData("codex.primary", "Codex")]
     [InlineData("codex.secondary", "Codex")]
     [InlineData("codex.codex_max.primary", "Codex")]
+    [InlineData("agy.gemini_5h", "Antigravity")]
     [InlineData("claude.session", "Claude")]
     [InlineData("claude.weekly_scoped.fable", "Claude")]
     public void An_id_maps_back_to_its_service(string id, string expected)

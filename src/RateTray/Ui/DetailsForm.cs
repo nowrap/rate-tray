@@ -144,7 +144,7 @@ public sealed class DetailsForm : Form
             if (result.Auth is not null) height += Px(18);
             if (result.Notice is not null) height += Px(18);
             if (result.Error is not null) height += Px(20);
-            height += result.Readings.Count * Px(46);
+            height += result.Readings.Count(r => !r.IsIdle) * Px(46);
             height += Px(10);
         }
 
@@ -268,7 +268,7 @@ public sealed class DetailsForm : Form
                 y += Px(20);
             }
 
-            foreach (var reading in result.Readings)
+            foreach (var reading in result.Readings.Where(r => !r.IsIdle))
             {
                 var color = _palette.ForReading(reading.Group, reading.Percent, reading.Variant, reading.VariantCount, Dark);
 

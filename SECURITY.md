@@ -53,6 +53,10 @@ request on demand. Both use a fixed address, not a setting.
 `codex.exe app-server`, once per poll, killed afterwards. The path is resolved from
 `codex.executablePath` if set, otherwise from the default install location and `PATH`.
 
+`agy.exe -p /usage --output-format json`, once per poll, killed afterwards if it lingers. Resolved
+from `agy.executablePath`, otherwise `%LOCALAPPDATA%gyingy.exe` and `PATH`. Should agy ever
+answer with a model reply instead of the usage command, RateTray stops starting it until restarted.
+
 ## `autoRefreshToken`
 
 Off by default. When enabled, the app refreshes the Claude OAuth token itself and writes the

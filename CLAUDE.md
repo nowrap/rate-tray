@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What this is
 
-A Windows tray indicator showing Claude and Codex subscription usage as Core Temp-style
+A Windows tray indicator showing Claude, Codex and Google Antigravity subscription usage as Core Temp-style
 numbers — one custom `TrayIcon` per limit (`Ui/TrayIcon.cs`: `Shell_NotifyIcon` with a per-icon
 GUID, so each is its own persistent, individually show/hideable Windows tray entry), each drawing
 its percentage straight into the icon.
@@ -38,8 +38,8 @@ second launch exit silently, so kill the running process before starting a rebui
 
 ## Where the numbers come from
 
-Neither CLI has a `usage` subcommand; both paths below were found by inspection and are the
-load-bearing part of this project.
+Neither the Claude nor the Codex CLI has a `usage` subcommand; those two paths were found by
+inspection and are the load-bearing part of this project. Antigravity's `agy` does have one.
 
 **Claude** — `GET https://api.anthropic.com/api/oauth/usage`, bearer token read fresh from
 `~/.claude/.credentials.json` on every poll (Claude Code refreshes it in place while it runs).
@@ -59,6 +59,15 @@ after; a short-lived process cannot wedge and needs no reconnect logic.
 `~/.codex/sessions/**/rollout-*.jsonl` also carries a `token_count` event with `rate_limits`,
 but it is only as fresh as the last Codex run — useful for inspecting the payload shape
 offline, not as a data source.
+
+**Antigravity** — `agy -p /usage --output-format json` (pass it via `ArgumentList`). The CLI
+answers the slash command itself — `num_turns: 0`, no tokens — and the buckets sit under
+`command.data.groups[].buckets[]` as `remaining_fraction` (left, not used) plus `reset_time`,
+which is `1970-01-01` for a bucket never touched. **If `/usage` arrives mangled** (Git Bash
+rewrites a leading `/` into a path unless `MSYS_NO_PATHCONV=1`) agy sends it to the model as a
+prompt and spends quota; the reply then has no `command` block. The provider treats that, and a
+timeout, as a stop: agy is not started again until RateTray restarts. It counts as enabled only
+when agy.exe is found (or a path is configured), so a machine without it gets no permanent error.
 
 ## Architecture
 
@@ -102,7 +111,8 @@ Three rules, in priority order. Breaking any of them defeats the point of the sy
 3. **From the warn threshold on, severity wins** and shading stops. Every service, every limit
    shares one amber and one crimson — a warning must not depend on knowing the service palette.
 
-Severity and neutral colours are *derived* from the two service colours: hue is set (amber,
+Severity and neutral colours are *derived* from the Claude and Codex colours (Antigravity's is
+left out, so adding it did not move amber and crimson): hue is set (amber,
 crimson, near-grey), saturation and lightness come from their shared tone, so a re-tinted
 palette stays coherent. `Harmony.Legible` then adjusts lightness for the taskbar theme without
 touching hue.
@@ -149,7 +159,7 @@ comparable.
 
 ## Auth handling
 
-Both providers report an `AuthStatus` even when the poll failed — that is exactly when it
+Claude and Codex report an `AuthStatus` even when the poll failed — that is exactly when it
 matters — and the details window renders it per service.
 
 - Claude: `expiresAt` from the credentials file; access tokens last hours.

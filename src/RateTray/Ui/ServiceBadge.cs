@@ -6,8 +6,8 @@ namespace RateTray.Ui;
 /// Small mark drawn next to a service name in the details window, tinted with that service's
 /// colour so the group header ties back to its tray icons.
 ///
-/// The glyphs are generic motifs drawn here in code — a spark and a terminal prompt — and are
-/// deliberately not reproductions of the Anthropic or OpenAI logos. Those are trademarks, and
+/// The glyphs are generic motifs drawn here in code — a spark, a terminal prompt, a pair of
+/// chevrons — and are deliberately not reproductions of the Anthropic, OpenAI or Google logos. Those are trademarks, and
 /// bundling them in a public repository would put redistribution terms on this project that it
 /// cannot satisfy.
 /// </summary>
@@ -22,6 +22,7 @@ public static class ServiceBadge
         var inner = RectangleF.Inflate(bounds, -bounds.Width * 0.28f, -bounds.Height * 0.28f);
 
         if (group.Equals("Codex", StringComparison.OrdinalIgnoreCase)) DrawPrompt(g, inner, color);
+        else if (group.Equals("Antigravity", StringComparison.OrdinalIgnoreCase)) DrawLift(g, inner, color);
         else DrawSpark(g, inner, color);
     }
 
@@ -51,6 +52,27 @@ public static class ServiceBadge
         // Both control points sit near the centre, so the edge bows inward instead of bulging.
         var control = new PointF(cx + dx * signX, cy + dy * signY);
         path.AddBezier(from, control, control, to);
+    }
+
+    /// <summary>Two stacked upward chevrons — "lift", a generic motif for Antigravity.</summary>
+    private static void DrawLift(Graphics g, RectangleF r, Color color)
+    {
+        using var pen = new Pen(color, Math.Max(1.3f, r.Width * 0.17f))
+        {
+            StartCap = LineCap.Round,
+            EndCap = LineCap.Round,
+            LineJoin = LineJoin.Round,
+        };
+
+        foreach (var top in (float[])[0.08f, 0.52f])
+        {
+            g.DrawLines(pen,
+            [
+                new PointF(r.Left, r.Top + r.Height * (top + 0.40f)),
+                new PointF(r.Left + r.Width / 2f, r.Top + r.Height * top),
+                new PointF(r.Right, r.Top + r.Height * (top + 0.40f)),
+            ]);
+        }
     }
 
     /// <summary>Terminal prompt: a chevron and an underscore.</summary>

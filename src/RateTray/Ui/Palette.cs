@@ -10,8 +10,8 @@ namespace RateTray.Ui;
 /// tray icons apart. From the warn threshold on, severity wins for every service: a warning
 /// has to be recognisable without knowing which colour belongs to which service.
 ///
-/// The severity and neutral colours are not hardcoded but derived from the two service
-/// colours: only the hue is set (amber, crimson, grey), while saturation and lightness are
+/// The severity and neutral colours are not hardcoded but derived from the Claude and
+/// Codex colours: only the hue is set (amber, crimson, grey), while saturation and lightness are
 /// taken from the shared tone of the service colours. That keeps the palette harmonious when
 /// someone swaps in their own brand colours, instead of leaving a fixed red clashing with a
 /// re-tinted set. Setting any colour explicitly in settings.json overrides its derivation.
@@ -20,12 +20,19 @@ public sealed class Palette(AppConfig config)
 {
     private static readonly Color ClaudeFallback = Color.FromArgb(217, 119, 87);
     private static readonly Color CodexFallback = Color.FromArgb(16, 163, 127);
+    private static readonly Color AgyFallback = Color.FromArgb(66, 133, 244);
 
-    public Color Service(string group) => group.Equals("Codex", StringComparison.OrdinalIgnoreCase)
-        ? Parse(config.Colors.Codex, CodexFallback)
-        : Parse(config.Colors.Claude, ClaudeFallback);
+    public Color Service(string group) => group.ToLowerInvariant() switch
+    {
+        "codex" => Parse(config.Colors.Codex, CodexFallback),
+        "antigravity" => Parse(config.Colors.Agy, AgyFallback),
+        _ => Parse(config.Colors.Claude, ClaudeFallback),
+    };
 
-    /// <summary>Mean saturation and lightness of the service colours.</summary>
+    /// <summary>
+    /// Mean saturation and lightness of the service colours. Antigravity is left out on purpose:
+    /// adding a third colour would shift the derived amber and crimson for everyone.
+    /// </summary>
     private Harmony.Hsl Tone => Harmony.SharedTone(Service("Claude"), Service("Codex"));
 
     /// <summary>Amber. Slightly more saturated than the tone so it reads as a signal.</summary>
