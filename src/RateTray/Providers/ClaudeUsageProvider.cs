@@ -240,7 +240,8 @@ public sealed class ClaudeUsageProvider(ClaudeOptions options) : IUsageProvider
                 Id = "claude.extra_usage",
                 Label = Loc.T("label.claude.extraUsage"),
                 Group = "Claude",
-                Percent = ReadNumber(extra["utilization"]) ?? 0,
+                // extra_usage.utilization now arrives null; the figure moved to spend.percent.
+                Percent = ReadNumber((root["spend"] as JsonObject)?["percent"]) ?? ReadNumber(extra["utilization"]) ?? 0,
                 Note = currency is null ? null : Loc.T("note.claude.extraCurrency", currency),
             });
         }

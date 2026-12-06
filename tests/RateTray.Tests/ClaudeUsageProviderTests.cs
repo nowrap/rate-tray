@@ -58,6 +58,26 @@ public class ClaudeUsageProviderTests
     }
 
     [Fact]
+    public void Parse_reads_extra_usage_percent_from_spend_when_utilization_is_null()
+    {
+        var current = Payload.Replace("\"utilization\": 25.0, \"currency\": \"EUR\" },",
+            "\"utilization\": null, \"currency\": \"EUR\" }, \"spend\": { \"percent\": 40, \"enabled\": true },");
+
+        Assert.Equal(40, ClaudeUsageProvider.Parse(current).Single(r => r.Id == "claude.extra_usage").Percent);
+    }
+
+    [Theory]
+    [InlineData("null")]
+    [InlineData("false")]
+    [InlineData("{}")]
+    public void Parse_falls_back_to_utilization_when_spend_has_no_percent(string spend)
+    {
+        var current = Payload.Replace("\"currency\": \"EUR\" },", $"\"currency\": \"EUR\" }}, \"spend\": {spend},");
+
+        Assert.Equal(25, ClaudeUsageProvider.Parse(current).Single(r => r.Id == "claude.extra_usage").Percent);
+    }
+
+    [Fact]
     public void Parse_ignores_extra_usage_when_it_is_disabled()
     {
         var withoutCredits = Payload.Replace("\"is_enabled\": true", "\"is_enabled\": false");
