@@ -98,7 +98,7 @@ Everything is also editable directly in `%APPDATA%\RateTray\settings.json`:
   "language": "auto",            // auto | en | de
   "theme": "auto",               // auto | light | dark — matches the taskbar, not the app
   "richTooltips": true,          // own hover card; false = plain Windows tooltip
-  "icons": [ "claude.session", "claude.weekly_all", "codex.primary" ],
+  "icons": [ "claude.weekly_all", "codex.primary", "agy.gemini_5h" ],
   "iconsInitialized": true,      // set false to re-discover the limits on your account
   "maxBackoffMinutes": 15,     // longest pause after repeated failures
   "autoUpdateCheck": false,    // opt-in: check GitHub once a day for a new version
@@ -107,16 +107,18 @@ Everything is also editable directly in `%APPDATA%\RateTray\settings.json`:
   "colors": {
     "claude": "#D97757",
     "codex":  "#10A37F",
+    "agy":    "#4285F4",
     "warnHue": 48,               // amber
     "criticalHue": 352,          // crimson
-    "warn": null,                // null = derived from the two service colours
+    "warn": null,                // null = derived from the Claude and Codex colours
     "critical": null,
     "unknown": null,
     "shadeSpread": 0.15          // how far limits of one service are shaded apart; 0 = off
   },
   "claude": { "enabled": true, "autoRefreshToken": false, "timeoutSeconds": 20,
               "minIntervalSeconds": 300 },   // floor under how often the usage endpoint is asked
-  "codex":  { "enabled": true, "executablePath": null, "timeoutSeconds": 30 }
+  "codex":  { "enabled": true, "executablePath": null, "timeoutSeconds": 30 },
+  "agy":    { "enabled": true, "executablePath": null, "timeoutSeconds": 30 }
 }
 ```
 

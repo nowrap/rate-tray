@@ -101,7 +101,7 @@ Alles lässt sich auch direkt in `%APPDATA%\RateTray\settings.json` bearbeiten:
   "language": "auto",            // auto | en | de
   "theme": "auto",               // auto | light | dark — richtet sich nach der Taskleiste
   "richTooltips": true,          // eigene Hover-Karte; false = einfacher Windows-Tooltip
-  "icons": [ "claude.session", "claude.weekly_all", "codex.primary" ],
+  "icons": [ "claude.weekly_all", "codex.primary", "agy.gemini_5h" ],
   "iconsInitialized": true,      // auf false setzen, um die Limits neu zu ermitteln
   "maxBackoffMinutes": 15,     // längste Pause nach wiederholten Fehlern
   "autoUpdateCheck": false,    // opt-in: einmal täglich GitHub auf neue Version prüfen
@@ -110,16 +110,18 @@ Alles lässt sich auch direkt in `%APPDATA%\RateTray\settings.json` bearbeiten:
   "colors": {
     "claude": "#D97757",
     "codex":  "#10A37F",
+    "agy":    "#4285F4",
     "warnHue": 48,               // Amber
     "criticalHue": 352,          // Karmesin
-    "warn": null,                // null = aus den beiden Dienstfarben abgeleitet
+    "warn": null,                // null = aus Claude- und Codex-Farbe abgeleitet
     "critical": null,
     "unknown": null,
     "shadeSpread": 0.15          // Abstufung zwischen Limits eines Dienstes; 0 = aus
   },
   "claude": { "enabled": true, "autoRefreshToken": false, "timeoutSeconds": 20,
               "minIntervalSeconds": 300 },   // Mindestabstand zwischen Usage-Abfragen
-  "codex":  { "enabled": true, "executablePath": null, "timeoutSeconds": 30 }
+  "codex":  { "enabled": true, "executablePath": null, "timeoutSeconds": 30 },
+  "agy":    { "enabled": true, "executablePath": null, "timeoutSeconds": 30 }
 }
 ```
 
