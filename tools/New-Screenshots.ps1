@@ -156,12 +156,11 @@ function New-SampleResults($language) {
     $L = [RateTray.Localization.Loc]
     $now = [DateTimeOffset]::Now
 
-    # Invented, but shaped like a real account: three Claude windows, one Codex window and one
+    # Invented, but shaped like a real account: two Claude windows, one Codex window and one
     # Antigravity window.
     $claude = @(
-        (New-Reading 'claude.session' $L::T('label.claude.session') 'Claude' 34 $now.AddHours(2.4) ([TimeSpan]::FromHours(5)) $false 0 3),
-        (New-Reading 'claude.weekly_all' $L::T('label.claude.weeklyAll') 'Claude' 78 $now.AddDays(4.2) ([TimeSpan]::FromDays(7)) $true 1 3),
-        (New-Reading 'claude.weekly_scoped.fable' $L::T('label.claude.weeklyScoped', @('Fable')) 'Claude' 22 $now.AddDays(4.2) ([TimeSpan]::FromDays(7)) $false 2 3)
+        (New-Reading 'claude.weekly_all' $L::T('label.claude.weeklyAll') 'Claude' 78 $now.AddDays(4.2) ([TimeSpan]::FromDays(7)) $true 0 2),
+        (New-Reading 'claude.weekly_scoped.fable' $L::T('label.claude.weeklyScoped', @('Fable')) 'Claude' 22 $now.AddDays(4.2) ([TimeSpan]::FromDays(7)) $false 1 2)
     )
     $codex = @(
         (New-Reading 'codex.primary' $L::T('label.codex.window', @($L::T('window.week'))) 'Codex' 61 $now.AddDays(5.3) ([TimeSpan]::FromDays(7)) $true 0 1)

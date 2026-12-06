@@ -72,9 +72,8 @@ foreach ($line in $lines) {
 # The tray strip, at poster scale. Same values and variants as the site's hero, so the
 # shading between the three Claude limits and the amber above the threshold both show.
 $samples = @(
-    @{ Value = 34; Group = 'Claude'; Variant = 0; Count = 3 },
-    @{ Value = 81; Group = 'Claude'; Variant = 1; Count = 3 },
-    @{ Value = 22; Group = 'Claude'; Variant = 2; Count = 3 },
+    @{ Value = 81; Group = 'Claude'; Variant = 0; Count = 2 },
+    @{ Value = 22; Group = 'Claude'; Variant = 1; Count = 2 },
     @{ Value = 61; Group = 'Codex';  Variant = 0; Count = 1 },
     @{ Value = 27; Group = 'Antigravity'; Variant = 0; Count = 1 }
 )
