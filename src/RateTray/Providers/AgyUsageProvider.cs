@@ -90,6 +90,8 @@ public sealed class AgyUsageProvider(AgyOptions options) : IUsageProvider
         // else, agy sends it to the model as a prompt and spends quota answering it.
         foreach (var arg in (string[])["-p", "/usage", "--output-format", "json"]) startInfo.ArgumentList.Add(arg);
 
+        if (options.SuppressUpdater) HoldOffUpdater();
+
         using var process = Process.Start(startInfo)
                             ?? throw new InvalidOperationException(Loc.T("error.agy.startFailed"));
         process.StandardInput.Close();
@@ -247,6 +249,24 @@ public sealed class AgyUsageProvider(AgyOptions options) : IUsageProvider
         }
 
         return candidates.FirstOrDefault(File.Exists);
+    }
+
+    /// <summary>
+    /// agy runs its updater when <c>last_check.timestamp</c> is older than 15 minutes, judged by
+    /// the file's write time. Touching it first means the updater never starts from a poll — see
+    /// <see cref="AgyOptions.SuppressUpdater"/>. Best effort: a failure only lets the window flash.
+    /// </summary>
+    private static void HoldOffUpdater()
+    {
+        var dir = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile), ".gemini", "antigravity-cli");
+        try
+        {
+            if (!Directory.Exists(dir)) return;
+            var stamp = Path.Combine(dir, "last_check.timestamp");
+            if (!File.Exists(stamp)) File.Create(stamp).Dispose();
+            File.SetLastWriteTimeUtc(stamp, DateTime.UtcNow);
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { }
     }
 
     private static void TryKill(Process process)

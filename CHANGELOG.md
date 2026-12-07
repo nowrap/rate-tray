@@ -7,6 +7,16 @@ uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [0.4.1] - 2026-12-07
+
+### Fixed
+
+- A console window no longer flashes up every 15 minutes while Antigravity is polled. agy starts
+  its background updater detached once a quarter-hour has passed, and the updater's child opens a
+  new console that nothing on RateTray's side can hide. The tray now holds the updater off before
+  each `/usage` call, so agy does not update itself while RateTray runs — `agy update` does it by
+  hand. `agy.suppressUpdater: false` in `settings.json` brings the updater, and the window, back.
+
 ## [0.4.0] - 2026-12-06
 
 A third service, a Claude reading brought back in line with what the usage endpoint now sends,
@@ -200,7 +210,8 @@ First release.
 - Autostart via the per-user Run key.
 - `--once`, `--details` and `--settings` diagnostic modes.
 
-[Unreleased]: https://github.com/nowrap/rate-tray/compare/v0.4.0...HEAD
+[Unreleased]: https://github.com/nowrap/rate-tray/compare/v0.4.1...HEAD
+[0.4.1]: https://github.com/nowrap/rate-tray/compare/v0.4.0...v0.4.1
 [0.4.0]: https://github.com/nowrap/rate-tray/compare/v0.3.2...v0.4.0
 [0.3.2]: https://github.com/nowrap/rate-tray/compare/v0.3.1...v0.3.2
 [0.3.1]: https://github.com/nowrap/rate-tray/compare/v0.3.0...v0.3.1

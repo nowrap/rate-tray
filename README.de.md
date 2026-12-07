@@ -121,9 +121,16 @@ Alles lässt sich auch direkt in `%APPDATA%\RateTray\settings.json` bearbeiten:
   "claude": { "enabled": true, "autoRefreshToken": false, "timeoutSeconds": 20,
               "minIntervalSeconds": 300 },   // Mindestabstand zwischen Usage-Abfragen
   "codex":  { "enabled": true, "executablePath": null, "timeoutSeconds": 30 },
-  "agy":    { "enabled": true, "executablePath": null, "timeoutSeconds": 30 }
+  "agy":    { "enabled": true, "executablePath": null, "timeoutSeconds": 30,
+              "suppressUpdater": true }      // siehe unten
 }
 ```
+
+`agy.suppressUpdater`: Jeder agy-Aufruf startet nach Ablauf von 15 Minuten den
+Hintergrund-Updater von agy, und der öffnet ein Konsolenfenster, das RateTray nicht verstecken
+kann. Mit der Einstellung (Standard) hält RateTray den Updater zurück, agy aktualisiert sich
+dann nicht mehr selbst, solange RateTray läuft — ab und zu `agy update` ausführen, oder `false`
+setzen und das Fenster hinnehmen.
 
 ### Farben
 

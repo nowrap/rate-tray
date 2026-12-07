@@ -69,6 +69,12 @@ prompt and spends quota; the reply then has no `command` block. The provider tre
 timeout, as a stop: agy is not started again until RateTray restarts. It counts as enabled only
 when agy.exe is found (or a path is configured), so a machine without it gets no permanent error.
 
+**agy's background updater flashes a console window.** Every 15 minutes (write time of
+`~/.gemini/antigravity-cli/last_check.timestamp`) agy spawns `agy --bg-updater` detached; its
+child gets a new console, which Windows Terminal shows. `CreateNoWindow`, an inherited hidden
+console and a hidden desktop were all tested against it and none helps — so with
+`agy.suppressUpdater` (default on) the provider touches that file before each call instead.
+
 ## Architecture
 
 `IUsageProvider` → `ProviderResult` → `LimitReading`. Each provider normalises its own payload
