@@ -118,9 +118,15 @@ Everything is also editable directly in `%APPDATA%\RateTray\settings.json`:
   "claude": { "enabled": true, "autoRefreshToken": false, "timeoutSeconds": 20,
               "minIntervalSeconds": 300 },   // floor under how often the usage endpoint is asked
   "codex":  { "enabled": true, "executablePath": null, "timeoutSeconds": 30 },
-  "agy":    { "enabled": true, "executablePath": null, "timeoutSeconds": 30 }
+  "agy":    { "enabled": true, "executablePath": null, "timeoutSeconds": 30,
+              "suppressUpdater": true }      // see below
 }
 ```
+
+`agy.suppressUpdater`: every agy call starts agy's background updater once 15 minutes have
+passed, and that updater opens a console window RateTray cannot hide. With the setting on
+(default) RateTray holds the updater off, so agy no longer updates itself while RateTray runs —
+run `agy update` now and then, or set it to `false` and accept the window.
 
 ### Colours
 

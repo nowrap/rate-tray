@@ -279,6 +279,13 @@ public sealed class AgyOptions
 
     public int TimeoutSeconds { get; set; } = 30;
 
+    /// <summary>
+    /// Keeps agy's background updater from starting on RateTray's polls. agy spawns it detached;
+    /// its child gets a fresh console, which flashes a window every 15 minutes, and nothing the
+    /// parent does can hide it. The price: agy no longer updates itself while RateTray runs.
+    /// </summary>
+    public bool SuppressUpdater { get; set; } = true;
+
     internal AgyOptions Normalize()
     {
         ExecutablePath = Sane.Optional(ExecutablePath);
