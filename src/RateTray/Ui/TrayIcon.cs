@@ -27,7 +27,7 @@ public sealed class TrayIcon : IDisposable
     private const int NifMessage = 0x01, NifIcon = 0x02, NifTip = 0x04, NifInfo = 0x10, NifGuid = 0x20, NifShowTip = 0x80;
     private const int NotifyIconVersion4 = 4;
     private const int WmTrayCallback = 0x0400 + 1;      // WM_APP + 1
-    private const int WmMouseMove = 0x0200, WmContextMenu = 0x007B;
+    private const int WmClose = 0x0010, WmMouseMove = 0x0200, WmContextMenu = 0x007B;
     private const int NinSelect = 0x0400, NinKeySelect = 0x0401;
     private const int NiifNone = 0, NiifInfo = 1, NiifWarning = 2, NiifError = 3;
 
@@ -281,6 +281,10 @@ public sealed class TrayIcon : IDisposable
 
         protected override void WndProc(ref Message m)
         {
+            // An installer's Restart Manager falls back to WM_CLOSE when we do not exit; DefWindowProc
+            // would destroy this window and the shell drops the icon while the process lives on
+            // (reproduced with RmShutdown: 6 -> 0 icon windows without this filter).
+            if (m.Msg == WmClose) return;
             _handler(m);
             base.WndProc(ref m);
         }

@@ -7,6 +7,13 @@ uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Fixed
+
+- The tray icons no longer vanish while RateTray keeps running after an installer (for example a
+  .NET runtime update) tried to close it through the Restart Manager. Its `WM_CLOSE` fallback
+  destroyed the hidden window behind each icon; those windows now ignore `WM_CLOSE`. Quitting from
+  the menu is unaffected.
+
 ## [0.4.1] - 2026-12-07
 
 ### Fixed
