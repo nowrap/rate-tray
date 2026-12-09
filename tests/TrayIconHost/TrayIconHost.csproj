@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- A process that owns one tray icon and nothing else, for E2E tests that must act on a
+       process from the outside. The real app cannot serve: its single-instance mutex makes a
+       second copy exit when RateTray is already running on the developer's machine. -->
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net9.0-windows</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\RateTray\RateTray.csproj" />
+  </ItemGroup>
+
+</Project>

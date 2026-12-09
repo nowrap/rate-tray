@@ -21,6 +21,7 @@
   <ItemGroup>
     <!-- Also puts RateTray.exe next to the test assembly, which is what gets launched. -->
     <ProjectReference Include="..\..\src\RateTray\RateTray.csproj" />
+    <ProjectReference Include="..\TrayIconHost\TrayIconHost.csproj" />
   </ItemGroup>
 
   <ItemGroup>
