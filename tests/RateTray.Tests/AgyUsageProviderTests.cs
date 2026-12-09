@@ -106,4 +106,51 @@ public class AgyUsageProviderTests
 
         Assert.NotNull(AgyUsageProvider.Parse(early).Single(r => r.Id == "agy.3p_weekly").ResetsAt);
     }
+
+    [Fact]
+    public void Holding_off_the_updater_bumps_an_old_stamp_to_now()
+    {
+        // agy starts its console-flashing updater once last_check.timestamp is 15 minutes old.
+        var dir = Directory.CreateTempSubdirectory("ratetray-agy-").FullName;
+        try
+        {
+            var stamp = Path.Combine(dir, "last_check.timestamp");
+            File.WriteAllText(stamp, "");
+            File.SetLastWriteTimeUtc(stamp, DateTime.UtcNow.AddHours(-1));
+
+            AgyUsageProvider.HoldOffUpdater(dir);
+
+            Assert.True(DateTime.UtcNow - File.GetLastWriteTimeUtc(stamp) < TimeSpan.FromMinutes(1));
+        }
+        finally { Directory.Delete(dir, recursive: true); }
+    }
+
+    [Fact]
+    public void Holding_off_the_updater_creates_a_missing_stamp()
+    {
+        var dir = Directory.CreateTempSubdirectory("ratetray-agy-").FullName;
+        try
+        {
+            AgyUsageProvider.HoldOffUpdater(dir);
+
+            Assert.True(File.Exists(Path.Combine(dir, "last_check.timestamp")));
+        }
+        finally { Directory.Delete(dir, recursive: true); }
+    }
+
+    [Fact]
+    public void Holding_off_the_updater_leaves_a_machine_without_agy_alone()
+    {
+        var dir = Path.Combine(Path.GetTempPath(), "ratetray-agy-missing-" + Guid.NewGuid().ToString("N"));
+
+        AgyUsageProvider.HoldOffUpdater(dir);
+
+        Assert.False(Directory.Exists(dir));
+    }
+
+    [Fact]
+    public void The_updater_is_held_off_by_default()
+    {
+        Assert.True(new RateTray.Configuration.AgyOptions().SuppressUpdater);
+    }
 }

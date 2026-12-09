@@ -313,12 +313,12 @@ public sealed class CodexUsageProvider(CodexOptions options) : IUsageProvider
     /// immediate tree kill hits the <c>git ls-remote</c> codex spawns at startup for its
     /// plugin marketplace mid-initialisation, and Windows answers with a 0xc0000142 popup.
     /// </summary>
-    private static async Task StopAsync(Process process)
+    internal static async Task StopAsync(Process process, TimeSpan? grace = null)
     {
         try { process.StandardInput.Close(); }
         catch (Exception ex) when (ex is IOException or ObjectDisposedException) { }
 
-        try { await process.WaitForExitAsync().WaitAsync(TimeSpan.FromSeconds(10)).ConfigureAwait(false); }
+        try { await process.WaitForExitAsync().WaitAsync(grace ?? TimeSpan.FromSeconds(10)).ConfigureAwait(false); }
         catch (TimeoutException) { }
 
         TryKill(process);

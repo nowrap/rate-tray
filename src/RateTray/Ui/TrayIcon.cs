@@ -46,6 +46,9 @@ public sealed class TrayIcon : IDisposable
     private bool _guidWorks = true;
     private bool _disposed;
 
+    /// <summary>The hidden window the shell sends this icon's callbacks to.</summary>
+    internal IntPtr WindowHandle => _window.Handle;
+
     public ContextMenuStrip? ContextMenuStrip { get; set; }
     public string? BalloonTipTitle { get; set; }
     public string? BalloonTipText { get; set; }

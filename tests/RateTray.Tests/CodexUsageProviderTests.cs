@@ -195,4 +195,37 @@ public class CodexUsageProviderTests
         Assert.True(new CodexServerException(ServerAnswer).TokenExpired);
         Assert.False(new CodexServerException("app-server exited").TokenExpired);
     }
+
+    [Fact]
+    public async Task Stopping_lets_a_server_that_ends_on_stdin_close_exit_by_itself()
+    {
+        // Killing the tree mid-startup crashed codex's `git ls-remote` with a 0xc0000142 popup.
+        using var process = StartWithStdin(Path.Combine(Environment.SystemDirectory, "sort.exe"), "");
+
+        await CodexUsageProvider.StopAsync(process, TimeSpan.FromSeconds(10));
+
+        Assert.True(process.HasExited);
+        Assert.Equal(0, process.ExitCode);   // a kill would leave -1
+    }
+
+    [Fact]
+    public async Task Stopping_kills_a_server_that_lingers_past_the_grace_period()
+    {
+        using var process = StartWithStdin(Path.Combine(Environment.SystemDirectory, "ping.exe"), "-n 60 127.0.0.1");
+
+        await CodexUsageProvider.StopAsync(process, TimeSpan.FromMilliseconds(300));
+        process.WaitForExit(5000);
+
+        Assert.True(process.HasExited);
+        Assert.Equal(-1, process.ExitCode);
+    }
+
+    private static System.Diagnostics.Process StartWithStdin(string exe, string arguments) =>
+        System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo(exe, arguments)
+        {
+            RedirectStandardInput = true,
+            RedirectStandardOutput = true,
+            UseShellExecute = false,
+            CreateNoWindow = true,
+        }) ?? throw new InvalidOperationException($"could not start {exe}");
 }

@@ -1,3 +1,4 @@
+using System.Runtime.InteropServices;
 using RateTray.Ui;
 
 namespace RateTray.Tests;
@@ -23,4 +24,35 @@ public class TrayIconTests
     {
         Assert.NotEqual(Guid.Empty, TrayIcon.GuidFor("claude.weekly_scoped.fable"));
     }
+
+    [Fact]
+    public void WM_CLOSE_does_not_destroy_the_icon_window()
+    {
+        // An installer's Restart Manager falls back to WM_CLOSE; destroying the window made the
+        // shell drop the icon while the process kept running.
+        using var icon = new TrayIcon(TrayIcon.GuidFor("test.close"), "test", nativeTooltip: false);
+        var handle = icon.WindowHandle;
+
+        SendMessage(handle, 0x0010, IntPtr.Zero, IntPtr.Zero);
+
+        Assert.True(IsWindow(handle));
+    }
+
+    [Fact]
+    public void Dispose_still_destroys_the_icon_window()
+    {
+        var icon = new TrayIcon(TrayIcon.GuidFor("test.dispose"), "test", nativeTooltip: false);
+        var handle = icon.WindowHandle;
+
+        icon.Dispose();
+
+        Assert.False(IsWindow(handle));
+    }
+
+    [DllImport("user32.dll")]
+    private static extern IntPtr SendMessage(IntPtr hWnd, int msg, IntPtr wParam, IntPtr lParam);
+
+    [DllImport("user32.dll")]
+    [return: MarshalAs(UnmanagedType.Bool)]
+    private static extern bool IsWindow(IntPtr hWnd);
 }
